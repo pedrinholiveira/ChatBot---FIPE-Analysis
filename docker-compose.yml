@@ -1,0 +1,31 @@
+services:
+  waha:
+    image: devlikeapro/waha:latest
+    container_name: wpp_bot_waha
+    platform: linux/amd64
+    restart: always
+    ports:
+      - '3000:3000'
+    environment:
+      WAHA_API_KEY: ${WAHA_API_KEY}
+      WAHA_API_TOKEN: ${WAHA_API_TOKEN}
+      WAHA_DASHBOARD_ENABLED: ${WAHA_DASHBOARD_ENABLED}
+      WAHA_DASHBOARD_USERNAME: ${WAHA_DASHBOARD_USERNAME}
+      WAHA_DASHBOARD_PASSWORD: ${WAHA_DASHBOARD_PASSWORD}
+      WHATSAPP_SWAGGER_USERNAME: ${WHATSAPP_SWAGGER_USERNAME}
+      WHATSAPP_SWAGGER_PASSWORD: ${WHATSAPP_SWAGGER_PASSWORD}
+
+
+
+
+
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile.api
+    container_name: wpp_bot_api
+    
+    ports:
+      - '5001:5000'
+
+
